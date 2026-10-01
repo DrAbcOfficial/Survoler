@@ -11,9 +11,9 @@
         <PackageVersion Include="Avalonia.Android" Version="12.1.2" />
         <PackageVersion Include="CommunityToolkit.Mvvm" Version="8.4.2" />
         <PackageVersion Include="MSTest" Version="4.4.0" />
-        <PackageVersion Include="OfficeIMO.Excel.Pdf" Version="3.3.0" />
-        <PackageVersion Include="OfficeIMO.PowerPoint.Pdf" Version="3.3.0" />
-        <PackageVersion Include="OfficeIMO.Word.Pdf" Version="3.3.0" />
+        <PackageVersion Include="OfficeIMO.Excel.Pdf" Version="3.4.4-survoler.1" />
+        <PackageVersion Include="OfficeIMO.PowerPoint.Pdf" Version="3.4.4-survoler.1" />
+        <PackageVersion Include="OfficeIMO.Word.Pdf" Version="3.4.4-survoler.1" />
         <PackageVersion Include="SkiaSharp" Version="3.119.4" />
         <PackageVersion Include="SkiaSharp.NativeAssets.Linux" Version="3.119.4" />
     </ItemGroup>

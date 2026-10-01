@@ -105,12 +105,12 @@ public sealed class OfficePdfConverter
         };
         using WordDocument document = WordDocument.Load(inputPath, loadOptions);
 
-        var options = new WordPdfSaveOptions();
+        var options = new WordToPdfOptions();
         options.UseProfile(PdfExportProfile.Faithful);
         options.TextFallbacks |= PdfTextFallbackFeatures.MultilingualFonts;
         options.ResourcePolicy = CreateResourcePolicy();
         ApplyRenderingResources(options, resources);
-        return document.TrySaveAsPdf(pdfPath, options);
+        return document.SaveAsPdfResult(pdfPath, options);
     }
 
     private static PdfSaveResult ConvertSpreadsheet(
@@ -130,12 +130,12 @@ public sealed class OfficePdfConverter
             ? CsvWorkbookReader.Load(session.LocalPath, cancellationToken)
             : ExcelDocument.Load(session.LocalPath, loadOptions);
 
-        var options = new ExcelPdfSaveOptions();
+        var options = new ExcelToPdfOptions();
         options.UseProfile(PdfExportProfile.Faithful);
         options.TextFallbacks |= PdfTextFallbackFeatures.MultilingualFonts;
         options.ResourcePolicy = CreateResourcePolicy();
         ApplyRenderingResources(options, resources);
-        return document.TrySaveAsPdf(pdfPath, options);
+        return document.SaveAsPdfResult(pdfPath, options);
     }
 
     private static PdfSaveResult ConvertPresentation(
@@ -152,12 +152,12 @@ public sealed class OfficePdfConverter
         };
         using PowerPointPresentation document = PowerPointPresentation.Load(inputPath, loadOptions);
 
-        var options = new PowerPointPdfSaveOptions();
+        var options = new PowerPointToPdfOptions();
         options.UseProfile(PdfExportProfile.Faithful);
         options.TextFallbacks |= PdfTextFallbackFeatures.MultilingualFonts;
         options.ResourcePolicy = CreateResourcePolicy();
         ApplyRenderingResources(options, resources);
-        return document.TrySaveAsPdf(pdfPath, options);
+        return document.SaveAsPdfResult(pdfPath, options);
     }
 
     private static void TryDelete(string path)

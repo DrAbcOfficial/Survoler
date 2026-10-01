@@ -19,7 +19,7 @@ internal static class OfficePdfOptions
     }
 
     internal static void ApplyRenderingResources(
-        WordPdfSaveOptions options,
+        WordToPdfOptions options,
         OfficePdfRenderingResources? resources)
     {
         options.UseRenderingProfile(resources?.Profile ?? OfficeRenderingProfile.Managed);
@@ -27,7 +27,7 @@ internal static class OfficePdfOptions
     }
 
     internal static void ApplyRenderingResources(
-        ExcelPdfSaveOptions options,
+        ExcelToPdfOptions options,
         OfficePdfRenderingResources? resources)
     {
         options.UseRenderingProfile(resources?.Profile ?? OfficeRenderingProfile.Managed);
@@ -35,7 +35,7 @@ internal static class OfficePdfOptions
     }
 
     internal static void ApplyRenderingResources(
-        PowerPointPdfSaveOptions options,
+        PowerPointToPdfOptions options,
         OfficePdfRenderingResources? resources)
     {
         options.UseRenderingProfile(resources?.Profile ?? OfficeRenderingProfile.Managed);
