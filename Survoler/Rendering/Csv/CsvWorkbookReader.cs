@@ -79,7 +79,11 @@ public static class CsvWorkbookReader
                 columns = Math.Max(columns, fields.Length);
                 for (int column = 0; column < fields.Length; column++)
                 {
-                    string field = fields[column];
+                    // OfficeIMO 3.4+ writers preserve carriage returns, so the
+                    // "CRLF normalized in workbook XML" contract is enforced here.
+                    string field = fields[column]
+                        .Replace("\r\n", "\n", StringComparison.Ordinal)
+                        .Replace('\r', '\n');
                     if (field.Length > 32767)
                     {
                         throw new DocumentOpenException(Strings.Get("CsvFieldLimit"));
