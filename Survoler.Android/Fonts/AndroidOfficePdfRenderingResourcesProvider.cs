@@ -105,17 +105,25 @@ public sealed class AndroidOfficePdfRenderingResourcesProvider : IOfficePdfRende
         {
             foreach (string path in EnumerateFonts(fileNames))
             {
-            try
-            {
-                byte[] data = File.ReadAllBytes(path);
-                if (!fonts.TryAdd(familyName, data, style) &&
-                    (!AndroidTrueTypeCollectionExtractor.TryExtractPreferredFace(
-                        path,
-                        out byte[]? extracted) ||
-                     !fonts.TryAdd(familyName, extracted, style)))
+                try
                 {
-                    continue;
-                }
+                    byte[] data = File.ReadAllBytes(path);
+                    // Raw .ttc containers are accepted by TryAdd but poison fallback
+                    // planning at embed time (OfficeIMO.Pdf only embeds glyf-outlined
+                    // TrueType), failing the whole conversion — split collections first.
+                    bool registered = !path.EndsWith(".ttc", StringComparison.OrdinalIgnoreCase) &&
+                        fonts.TryAdd(familyName, data, style);
+                    if (!registered &&
+                        AndroidTrueTypeCollectionExtractor.TryExtractPreferredFace(
+                            path,
+                            out byte[]? extracted))
+                    {
+                        registered = fonts.TryAdd(familyName, extracted, style);
+                    }
+                    if (!registered)
+                    {
+                        continue;
+                    }
 
                     if (style == OfficeFontStyle.Regular)
                     {
