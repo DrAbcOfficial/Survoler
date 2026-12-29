@@ -67,7 +67,6 @@ jobs:
           name: survoler-apk
           path: Survoler.Android/bin/Release/net10.0-android36.0/android-arm64/net.drabc.survoler-Signed.apk
           if-no-files-found: error
-          retention-days: 14
 
       - name: Create GitHub release
         if: startsWith(github.ref, 'refs/tags/v')
